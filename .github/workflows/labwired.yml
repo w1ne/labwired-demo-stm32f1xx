@@ -61,14 +61,14 @@ jobs:
             --example blinky --example serial
 
       - name: Verify blinky (GPIO + SysTick)
-        uses: w1ne/labwired-core@v1
+        uses: w1ne/labwired-core@09053b9e22d10a7c25984e7e7eaa5d114d8a816b
         with:
           script: tests/blinky.yaml
           out_dir: out/marketplace-blinky
           comment_tag: blinky
 
       - name: Verify serial (USART3 loopback)
-        uses: w1ne/labwired-core@v1
+        uses: w1ne/labwired-core@09053b9e22d10a7c25984e7e7eaa5d114d8a816b
         with:
           script: tests/serial.yaml
           out_dir: out/marketplace-serial
