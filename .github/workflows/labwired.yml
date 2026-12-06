@@ -40,3 +40,36 @@ jobs:
           version: v0.25.0
           output_dir: out/serial
           comment: "false"
+
+  marketplace:
+    name: LabWired Marketplace action (stm32f103)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust 1.95 and Cortex-M3 target
+        run: rustup toolchain install 1.95.0 --profile minimal --target thumbv7m-none-eabi
+
+      - name: Build examples (stm32f103)
+        run: |
+          cargo +1.95.0 build --release --features=stm32f103 --target thumbv7m-none-eabi \
+            --example blinky --example serial
+
+      - name: Verify blinky (GPIO + SysTick)
+        uses: w1ne/labwired-core@v1
+        with:
+          script: tests/blinky.yaml
+          out_dir: out/marketplace-blinky
+          comment_tag: blinky
+
+      - name: Verify serial (USART3 loopback)
+        uses: w1ne/labwired-core@v1
+        with:
+          script: tests/serial.yaml
+          out_dir: out/marketplace-serial
+          comment_tag: serial
